@@ -1,1 +1,13 @@
-<Solution />
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/API/">
+    <Project Path="PolarBox.WebApi/PolarBox.WebApi.csproj" Id="60bea5cf-0f24-434a-a6a9-11c05e8bba88" />
+  </Folder>
+  <Folder Name="/src/Core/">
+    <Project Path="PolarBox.Application/PolarBox.Application.csproj" />
+    <Project Path="PolarBox.Domain/PolarBox.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="PolarBox.Infrastructure/PolarBox.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,11 @@
+@PolarBox.WebApi_HostAddress = http://localhost:5215
+
+GET {{PolarBox.WebApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{PolarBox.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
