@@ -7,10 +7,10 @@ namespace PolarBox.Domain.Exceptions
 
     public enum DomainErrorType
     {
-        Validation,
-        Conflict,
-        Unauthorized,
-        NotFound
+        Validation, // 400 badrequest
+        Conflict, // 409 Unauthorized
+        Unauthorized, // 401 
+        NotFound // 404
     }
     public sealed class DomainException : Exception
     {

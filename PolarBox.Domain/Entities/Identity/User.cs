@@ -14,6 +14,8 @@ namespace PolarBox.Domain.Entities.Identity
 
         public Email UserEmail { get; private set; } = default!;
 
+        public Password UserPassword { get; private set; } = default!;
+
         public bool EmailVerified { get; private set; } = false;
 
         public DateOnly AccountCreation { get; private set; } = DateOnly.FromDateTime(DateTime.Now);
