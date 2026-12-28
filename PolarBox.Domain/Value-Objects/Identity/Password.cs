@@ -14,6 +14,8 @@ namespace PolarBox.Domain.Value_Objects.Identity
             Value = value;
         }
 
+
+        // la idea es primero crearla y despues hashearla
         public static Password Create(string value)
         {
             ValidatePassword(value);
