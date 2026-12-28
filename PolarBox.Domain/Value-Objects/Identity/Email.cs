@@ -8,14 +8,21 @@ namespace PolarBox.Domain.Value_Objects.Identity
 {
     public class Email
     {
-        public string Value { get; set; }
+        public string Value { get; private set; }
 
         private Email(string Value)
         {
             this.Value = Value;
         }
 
-        public static Email Create(string? value)
+        public static Email Create(string value)
+        {
+            ValidateEmail(value);
+
+            return new Email(value);
+        }
+
+        internal static void ValidateEmail(string value)
         {
             if (string.IsNullOrWhiteSpace(value))
                 throw new DomainException(DomainErrorType.Validation, "El correo es obligatorio.", nameof(value));
@@ -32,8 +39,6 @@ namespace PolarBox.Domain.Value_Objects.Identity
             var dominio = normalizado[(arroba + 1)..];
             if (!dominio.Contains('.', StringComparison.Ordinal) || dominio.StartsWith('.') || dominio.EndsWith('.'))
                 throw new DomainException(DomainErrorType.Validation, "El formato del correo no es valido", nameof(value));
-
-            return new Email(value);
         }
 
     }
