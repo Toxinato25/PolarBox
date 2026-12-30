@@ -8,7 +8,7 @@ namespace PolarBox.Domain.Exceptions
     public enum DomainErrorType
     {
         Validation, // 400 badrequest
-        Conflict, // 409 Unauthorized
+        Conflict, // 409 
         Unauthorized, // 401 
         NotFound // 404
     }
