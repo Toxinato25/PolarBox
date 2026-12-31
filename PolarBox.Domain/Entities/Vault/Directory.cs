@@ -3,27 +3,28 @@ using PolarBox.Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Linq;
 
 namespace PolarBox.Domain.Entities.Vault
 {
-    public class File
+    public class Directory
     {
 
-        public Guid FileId { get; private set; } = Guid.CreateVersion7();
+        public Guid DirectoryId { get; private set; } = Guid.CreateVersion7();
 
         public Guid UserId { get; private set; }
 
-        public string CarpetaName { get; private set; } = default!;
+        public string DirectoryName { get; private set; } = default!;
 
         public DateTime CreatedAt { get; private set; }
 
-        private File() { }
+        private Directory() { }
 
-        public File Create(Guid userId, string name)
+        public Directory Create(Guid userId, string name)
         {
-            ValidateFile(userId, name);
+            ValidateDirectory(userId, name);
 
-            return new File
+            return new Directory
             {
                 UserId = userId,
                 CarpetaName = name,
@@ -31,15 +32,15 @@ namespace PolarBox.Domain.Entities.Vault
             };
         }
 
-        public void RenameFile(string name)
+        public void RenameDirectory(string name)
         {
-            ValidateFile(name);
+            ValidateDirectory(name);
 
             CarpetaName = name;
             
         }
 
-        internal void ValidateFile(Guid userId, string name)
+        internal void ValidateDirectory(Guid userId, string name)
         {
             if (string.IsNullOrEmpty(name))
                 throw new DomainException(DomainErrorType.Validation, "El nombre no puede estar vacio");
@@ -51,7 +52,7 @@ namespace PolarBox.Domain.Entities.Vault
                 throw new DomainException(DomainErrorType.Validation, "El nombre tiene que tener mas de un caracter");
         }
 
-        internal void ValidateFile(string name)
+        internal void ValidateDirectory(string name)
         {
             if (string.IsNullOrEmpty(name))
                 throw new DomainException(DomainErrorType.Validation, "El nombre no puede estar vacio");
