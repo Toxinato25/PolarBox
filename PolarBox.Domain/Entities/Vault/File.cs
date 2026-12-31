@@ -6,10 +6,10 @@ using System.Text;
 
 namespace PolarBox.Domain.Entities.Vault
 {
-    public class Carpeta
+    public class File
     {
 
-        public Guid CarpetaId { get; private set; } = Guid.CreateVersion7();
+        public Guid FileId { get; private set; } = Guid.CreateVersion7();
 
         public Guid UserId { get; private set; }
 
@@ -17,13 +17,13 @@ namespace PolarBox.Domain.Entities.Vault
 
         public DateTime CreatedAt { get; private set; }
 
-        private Carpeta() { }
+        private File() { }
 
-        public Carpeta Create(Guid userId, string name)
+        public File Create(Guid userId, string name)
         {
-            ValidateCarpeta(userId, name);
+            ValidateFile(userId, name);
 
-            return new Carpeta
+            return new File
             {
                 UserId = userId,
                 CarpetaName = name,
@@ -31,15 +31,15 @@ namespace PolarBox.Domain.Entities.Vault
             };
         }
 
-        public void RenameCarpeta(string name)
+        public void RenameFile(string name)
         {
-            ValidateCarpeta(name);
+            ValidateFile(name);
 
             CarpetaName = name;
             
         }
 
-        internal void ValidateCarpeta(Guid userId, string name)
+        internal void ValidateFile(Guid userId, string name)
         {
             if (string.IsNullOrEmpty(name))
                 throw new DomainException(DomainErrorType.Validation, "El nombre no puede estar vacio");
@@ -51,7 +51,7 @@ namespace PolarBox.Domain.Entities.Vault
                 throw new DomainException(DomainErrorType.Validation, "El nombre tiene que tener mas de un caracter");
         }
 
-        internal void ValidateCarpeta(string name)
+        internal void ValidateFile(string name)
         {
             if (string.IsNullOrEmpty(name))
                 throw new DomainException(DomainErrorType.Validation, "El nombre no puede estar vacio");
